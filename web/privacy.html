@@ -20,7 +20,7 @@
         <header class="policy-heading">
           <p class="eyebrow">FileCrawler / legal</p>
           <h1>Privacy policy</h1>
-          <p class="policy-date">Last updated: November 5, 2026</p>
+          <p class="policy-date">Last updated: November 30, 2026</p>
           <p class="policy-summary">FileCrawler is a browser-only Google Drive exposure scanner built by students at Case Western Reserve University. Google Drive data is processed locally in your browser and is never sent to FileCrawler, its developers, or any server we operate.</p>
         </header>
 
@@ -37,13 +37,14 @@
         <section>
           <h2>How Google user data is used</h2>
           <p>Metadata is used to show the sharing status of each scanned file. In Sharing + content mode, text is extracted from each shared file and checked for potentially sensitive information, such as medical, financial, identity, credential, student-record, or legal details. By default only the first 500 words of each file are checked; you can choose a different amount, up to the whole document. Files larger than 20 MB are skipped. Text extraction, pattern checks, and model inference all happen inside your browser.</p>
-          <p>Google user data is used only to provide the scan and the results shown to you. It is not used for advertising, profiling, training models, or any unrelated purpose.</p>
+          <p>Google user data is used only to provide the scan and the results shown to you. It is not used for advertising, profiling, training models, or any unrelated purpose. FileCrawler does not create aggregated or anonymized datasets from Google user data.</p>
         </section>
 
         <section>
           <h2>Storage and retention</h2>
           <p>Google returns a short-lived access token directly to the authorization page. The token is placed in tab-scoped session storage only for the navigation back to the scanner, immediately removed, and then kept in memory. When you add file-content access from an open scan, the authorization window hands the token to that tab through an in-browser channel that never leaves your device. Reloading or closing the tab clears the session and requires authorization again.</p>
           <p>File metadata, extracted content, and scan results are not uploaded to or retained by FileCrawler. Extracted text is removed from the page's working data after classification, except that the section of a file flagged as sensitive (at most 100 words) stays visible in your results so you can review it. Results remain only in the open tab until you disconnect, start a new scan, or close the tab. Your browser may cache public application files and model weights, but not your Google Drive files or access token.</p>
+          <p>Because FileCrawler keeps no copy of your Google user data, there is nothing for us to delete on request: closing the tab deletes everything the scan produced. Revoking access in your Google Account stops any further access.</p>
         </section>
 
         <section>
@@ -51,6 +52,12 @@
           <p>FileCrawler does not sell, transfer, or disclose Google user data to its developers, advertisers, data brokers, or other third parties. Drive requests go directly from your browser to Google.</p>
           <p>To run the checks on your device, your browser downloads public files from third-party hosts: model files from Hugging Face (the GLiNER2.5-Decide model and our team's Spartan v6 model), the ONNX Runtime engine from jsDelivr, and Google's sign-in library from Google. These are ordinary downloads of public files; your Drive data, file contents, and results are never included in those requests.</p>
           <p>The website host and these providers may process ordinary connection information, such as an IP address and request headers, to deliver their files and protect their services. FileCrawler itself does not use cookies, analytics, an application server, or a user database.</p>
+        </section>
+
+        <section>
+          <h2>Limited Use</h2>
+          <p>FileCrawler's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+          <p>The models FileCrawler uses run entirely on your device. Google user data, raw or derived, is never used to develop, improve, or train any AI or machine-learning model, and it is never sent to a third-party AI service.</p>
         </section>
 
         <section>
