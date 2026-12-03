@@ -20,7 +20,7 @@
         <header class="policy-heading">
           <p class="eyebrow">FileCrawler / legal</p>
           <h1>Privacy policy</h1>
-          <p class="policy-date">Last updated: November 30, 2026</p>
+          <p class="policy-date">Last updated: December 3, 2026</p>
           <p class="policy-summary">FileCrawler is a browser-only Google Drive exposure scanner built by students at Case Western Reserve University. Google Drive data is processed locally in your browser and is never sent to FileCrawler, its developers, or any server we operate.</p>
         </header>
 
@@ -61,8 +61,23 @@
         </section>
 
         <section>
-          <h2>Security and your choices</h2>
-          <p>FileCrawler uses read-only permissions, keeps access tokens out of URLs and persistent browser storage, and processes Drive data locally. You can stop processing by disconnecting, reloading, or closing the tab. You can also revoke FileCrawler's access at any time from your <a href="https://myaccount.google.com/connections">Google Account's third-party connections</a>.</p>
+          <h2>How we protect sensitive data</h2>
+          <p>FileCrawler handles Google Drive metadata, file contents, and access tokens as sensitive data. The following mechanisms protect them:</p>
+          <ul>
+            <li><strong>No server-side copy.</strong> FileCrawler has no application server, database, or logging of Google user data. Drive data is processed only in your browser tab, so it never sits on infrastructure we operate where it could be breached, logged, or retained.</li>
+            <li><strong>Encryption in transit.</strong> Every request for Google user data goes directly from your browser to Google's APIs over HTTPS (TLS). Google sign-in is only allowed from FileCrawler's registered HTTPS origin. Model files and libraries are also downloaded over HTTPS.</li>
+            <li><strong>Least-privilege access.</strong> FileCrawler requests only read-only Drive permissions and cannot create, edit, share, or delete files. Sharing-only mode cannot read file contents. In Sharing + content mode, files that only the owner can access are never downloaded, files larger than 20 MB are skipped, and by default only the first 500 words of each file are checked.</li>
+            <li><strong>Access token protection.</strong> Google's access tokens are short-lived. FileCrawler keeps them in the open tab's memory only. They are never put in URLs, cookies, local storage, or any server, and they are never sent anywhere except to Google. The brief session-storage handoff after sign-in is deleted as soon as it is read, and the in-browser channel used to pass a token to an open scan is limited to FileCrawler's own origin. Disconnecting clears the token from the page.</li>
+            <li><strong>Data minimization and prompt disposal.</strong> Extracted text is deleted from the page's working data as soon as it has been classified. Only a passage of at most 100 words from a flagged file is kept on screen so you can review it. Nothing from your Drive is written to persistent browser storage, so closing the tab erases all metadata, content, and results.</li>
+            <li><strong>Browser isolation and hardening.</strong> The scanner page is served with cross-origin isolation headers (Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy), so other websites' windows cannot access it and it loads cross-origin resources only if they opt in. Pages also send <code>Referrer-Policy: no-referrer</code> and <code>X-Content-Type-Options: nosniff</code>, and the scanner page uses <code>Cache-Control: no-store</code> so the browser does not cache it.</li>
+            <li><strong>No third-party sharing or AI services.</strong> Classification runs on models that execute on your device. Google user data is never sent to analytics, advertising, or third-party AI providers.</li>
+            <li><strong>Transparent code.</strong> FileCrawler's source code is public, so anyone can check how Google user data is handled. Security concerns can be reported through the issue tracker listed below.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Your choices</h2>
+          <p>You can stop processing at any time by disconnecting, reloading, or closing the tab. You can also revoke FileCrawler's access at any time from your <a href="https://myaccount.google.com/connections">Google Account's third-party connections</a>.</p>
         </section>
 
         <section>
